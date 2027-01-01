@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StallKaki: what would a hawker stall need to sell?</title>
+<meta name="description" content="Work out how many dishes a day a Singapore hawker stall must sell to break even, and compare hawker centres by nearby homes, workers and other stalls. Independent project.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%230b5a43'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23ffc933' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>StallKaki</h1>
+  <p>How many dishes a day would your stall need to sell, and is this the right place for it?</p>
+</header>
+<main>
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Map of hawker centres. The same centres are in the list."></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="panel">
+    <section class="plan" aria-labelledby="ph">
+      <h2 id="ph">What are you planning?</h2>
+      <div class="modes" role="radiogroup" aria-labelledby="ph">
+        <label><input type="radio" name="mode" value="one" checked><span>One stall</span></label>
+        <label><input type="radio" name="mode" value="move"><span>Relocate</span></label>
+        <label><input type="radio" name="mode" value="branch"><span>Open a branch</span></label>
+      </div>
+      <div id="slots"></div>
+      <p id="hint" role="status"></p>
+    </section>
+
+    <section aria-labelledby="lh">
+      <h2 id="lh">Find a centre</h2>
+      <div class="filters">
+        <label>Name or postal code <input id="q" type="search" autocomplete="off"></label>
+        <label>Rank and colour by
+          <select id="rank">
+            <option value="homes">HDB homes nearby</option>
+            <option value="workersKm2">Workers in the area</option>
+            <option value="rivals">Hawker stalls nearby</option>
+          </select>
+        </label>
+      </div>
+      <p id="count" role="status"></p>
+      <ol id="list"></ol>
+    </section>
+
+    <section aria-labelledby="ah" id="areaBox" hidden>
+      <h2 id="ah">Who is nearby</h2>
+      <table id="facts"></table>
+      <p class="note">This is likely demand, not real footfall. Workers are residents of Singapore only, averaged over the whole planning area. Private homes, students and tourists are not counted. Coffee shops and food courts come from OpenStreetMap, which seems to have only about half of those in HDB estates. Look around before you decide. Restaurants and cafés are not counted.</p>
+    </section>
+
+    <section aria-labelledby="nh">
+      <h2 id="nh">Your numbers</h2>
+      <p>Use your own figures. Nothing you type leaves this page.</p>
+      <form id="form" autocomplete="off">
+        <div class="grid">
+          <label>Price per dish (S$) <input name="price" inputmode="decimal"></label>
+          <label>Ingredients per dish (S$) <input name="ingredient" inputmode="decimal"></label>
+        </div>
+        <div id="places"></div>
+        <div class="grid" id="oneoff" hidden>
+          <label>One-off moving or set-up cost (S$) <input name="once" inputmode="decimal"></label>
+          <label>Earn it back in (months) <input name="months" inputmode="numeric" value="12"></label>
+        </div>
+        <button type="button" id="example">Fill in a made-up example</button>
+      </form>
+    </section>
+
+    <section id="result" aria-live="polite" aria-labelledby="rh"></section>
+  </div>
+</main>
+<footer>
+  <p><strong>Independent personal project. Not an NEA tool, and not financial advice.</strong> It shows what a stall would need to sell. It cannot tell you whether it will.</p>
+  <p>Contains information from “Hawker Centres”, “List of Government Markets Hawker Centres”, “HDB Existing Building”, “HDB Property Information”, “Employed Residents Aged 15 Years and Over by Planning Area of Workplace and Usual Mode of Transport to Work (General Household Survey 2025)” and “Master Plan 2019 Planning Area Boundary (No Sea)”, accessed on 1 January 2027 from <a href="https://data.gov.sg">data.gov.sg</a>, which is made available under the terms of the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence version 1.0</a>.</p>
+  <p>Coffee shops and food courts: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database Licence, as of 1 January 2027.</p>
+</footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="centres.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -52,32 +52,90 @@
     ["Gas, water, cleaning, other", STALL.other / sold, "--green"],
   ];
   const sum = PARTS.reduce((total, part) => total + part[1], 0);
+  const starts = [], middles = [], fromTop = (t) => ((t + Math.PI / 2) * 180) / Math.PI; // degrees, clockwise
   let angle = -Math.PI / 2;
   const cuts = PARTS.map(([, value, colour], i) => {
     const a = angle, b = (angle += (value / sum) * 2 * Math.PI), middle = (a + b) / 2;
+    starts.push(fromTop(a)); middles.push(fromTop(middle));
     const edge = (t) => `${(96 * Math.cos(t)).toFixed(2)} ${(96 * Math.sin(t)).toFixed(2)}`;
     const out = `--dx:${(15 * Math.cos(middle)).toFixed(1)}px;--dy:${(15 * Math.sin(middle)).toFixed(1)}px;--d:${i * 110}ms`;
     return `<path d="M0 0L${edge(a)}A96 96 0 ${b - a > Math.PI ? 1 : 0} 1 ${edge(b)}Z" stroke="#fff" stroke-width="3" stroke-linejoin="round" style="fill:var(${colour});${out}"/>`;
   });
-  $("pie").innerHTML = '<circle r="124" fill="#fff" stroke="var(--ink)" stroke-width="4"/><circle r="104" fill="none" stroke="var(--ink)" stroke-opacity=".18" stroke-width="2"/>' + cuts.join("");
+  const pie = $("pie"), plate = one(".plate");
+  pie.innerHTML = '<circle r="124" fill="#fff" stroke="var(--ink)" stroke-width="4"/><circle r="104" fill="none" stroke="var(--ink)" stroke-opacity=".18" stroke-width="2"/><g class="turntable">' + cuts.join("") + "</g>";
   $("slices").innerHTML = PARTS.map(([name, value, colour]) => `<li><button type="button" aria-pressed="false"><i style="background:var(${colour})"></i>${name}<b>S$${value.toFixed(2)}</b></button></li>`).join("");
-  const slices = all("path", $("pie")), lines = all("button", $("slices"));
+  plate.insertAdjacentHTML("beforeend", '<p class="served" aria-hidden="true"></p>'); // phone layout only; the list says the same
+  const slices = all("path", pie), lines = all("button", $("slices")), served = one(".served");
   const pull = (k) => slices.forEach((slice, i) => slice.classList.toggle("on", i === k));
   const pressed = () => lines.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+  function show(k) { // -1 puts every slice back
+    lines.forEach((line, i) => line.setAttribute("aria-pressed", i === k));
+    pull(k);
+    served.innerHTML = k < 0 ? (calm ? "Tap a slice" : "Tap a slice or spin the plate") : lines[k].innerHTML;
+  }
+
+  // In the phone layout the plate is a turntable: tap a slice, or spin the plate, and that slice turns to face you.
+  const phone = matchMedia("(max-width:860px)");
+  const round = (d) => ((d % 360) + 360) % 360, nearest = (d) => round(d + 180) - 180;
+  let turn = 0, spin = 0, hold = null, spun = false; // turn follows the page, spin follows the finger
+  const spinTo = (d) => plate.style.setProperty("--spin", (spin = d));
+  const sliceAt = (d) => starts.filter((start) => start <= round(d - turn - spin)).length - 1;
+  const fromCentre = (e) => { const r = pie.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+  function pick(k) {
+    show(k);
+    const target = k < 0 ? 0 : 180 - middles[k] - turn; // the slice faces you, or the plate goes back
+    spinTo(phone.matches && !calm ? spin + nearest(target - spin) : 0);
+  }
+  served.onclick = () => pick(-1);
   lines.forEach((line, i) => {
-    line.onclick = () => {
-      const on = pressed() !== i;
-      lines.forEach((b, j) => b.setAttribute("aria-pressed", on && j === i));
-      pull(on ? i : -1);
-    };
+    line.onclick = () => pick(pressed() === i ? -1 : i);
     line.onpointerenter = (e) => e.pointerType === "mouse" && pull(i);
     line.onpointerleave = () => pull(pressed());
   });
+  pie.onclick = (e) => {
+    if (spun || e.target === pie) return; // the end of a spin, or a tap beside the plate
+    const [x, y] = fromCentre(e), hit = slices.indexOf(e.target), k = hit < 0 ? sliceAt((Math.atan2(x, -y) * 180) / Math.PI) : hit;
+    pick(pressed() === k ? -1 : k);
+  };
+  pie.onpointerdown = (e) => {
+    if (!e.isPrimary) return;
+    hold = { x: e.clientX, y: e.clientY, far: 0, was: pressed() };
+    spun = false;
+  };
+  pie.onpointermove = (e) => {
+    if (!hold || !e.isPrimary || !e.buttons || calm || !phone.matches) return;
+    const dx = e.clientX - hold.x, dy = e.clientY - hold.y, mouse = e.pointerType === "mouse";
+    if (!spun) {
+      if (Math.hypot(dx, dy) < 8) return;
+      if (!mouse && Math.abs(dy) > Math.abs(dx)) { hold = null; return; } // a scroll, not a spin
+      spun = true;
+      plate.classList.add("held");
+      if (mouse) pie.setPointerCapture(e.pointerId);
+    }
+    const [x, y] = fromCentre(e), arm = plate.clientWidth / 5;
+    const step = (((x * dy - y * dx) / Math.max(x * x + y * y, arm * arm)) * 180) / Math.PI;
+    Object.assign(hold, { x: e.clientX, y: e.clientY, far: hold.far + step });
+    spinTo(spin + step);
+    const facing = sliceAt(180);
+    if (facing !== pressed()) show(facing);
+  };
+  pie.onpointerup = pie.onpointercancel = (e) => {
+    if (hold && spun) {
+      plate.classList.remove("held");
+      let k = sliceAt(180);
+      if (e.type === "pointercancel") k = hold.was;
+      else if (k === hold.was) k = (k + (hold.far < 0 ? 1 : PARTS.length - 1)) % PARTS.length; // a short swipe still brings the next slice
+      pick(k);
+    }
+    hold = null;
+  };
+  phone.onchange = () => pick(pressed());
+  show(-1);
 
   // ---- 3. the stall walks, and the plate turns, as you scroll ----
   const FLATS = [58, 84, 66, 97, 50, 76, 90, 62, 80, 54, 72];
   for (const row of all(".blocks")) row.innerHTML = FLATS.map((h) => `<i style="--h:${h}%"></i>`).join("");
-  const move = one(".move"), scene = one(".scene"), plate = one(".plate"), walkerSign = one("#walker text");
+  const move = one(".move"), scene = one(".scene"), walkerSign = one("#walker text");
   function follow() {
     const box = move.getBoundingClientRect(), pinned = move.offsetHeight > innerHeight * 1.5;
     const far = pinned ? (60 - box.top) / (box.height - innerHeight + 60) : (innerHeight - box.bottom + 40) / (innerHeight * 0.55);
@@ -88,7 +146,8 @@
     scene.style.setProperty("--hop", Math.abs(step));
     walkerSign.textContent = dishes;
     $("plus").textContent = dishes - here;
-    if (!calm) plate.style.setProperty("--turn", ((plate.getBoundingClientRect().top - 60) / innerHeight) * 24);
+    const serving = phone.matches && pressed() >= 0; // a slice that faces you stays there while the page moves
+    if (!calm && !serving) plate.style.setProperty("--turn", (turn = ((plate.getBoundingClientRect().top - 60) / innerHeight) * 24));
   }
   let waiting = 0;
   addEventListener("scroll", () => { waiting ||= requestAnimationFrame(() => { waiting = 0; follow(); }); }, { passive: true });

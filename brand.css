@@ -1,0 +1,9 @@
+/* StallKaki's type, colours and logo. The front page and the calculator both use this file. */
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
+:root{--ink:#123328;--sign:#ffc42e;--chilli:#d9341c;--pink:#ffb8ce;--ice:#cdebe5;--green:#4f9c86;--focus:#0a5fd1}
+.mark,.word{display:block;flex:none;width:100%;overflow:visible}
+.mark text{font:900 26px Archivo,sans-serif;font-stretch:112%;letter-spacing:-.03em;fill:var(--ink);text-anchor:middle}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none}
+.brand .mark{width:42px}.brand .word{width:136px}
+.on-dark{--leg:var(--sign)} /* the counter and the feet turn yellow */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

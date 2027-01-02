@@ -3,84 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StallKaki: what would a hawker stall need to sell?</title>
-<meta name="description" content="Work out how many dishes a day a Singapore hawker stall must sell to break even, and compare hawker centres by nearby homes, workers and other stalls. Independent project.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%230b5a43'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23ffc933' stroke-width='4'/></svg>">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="style.css">
+<title>StallKaki: how many dishes must your stall sell each day?</title>
+<meta name="description" content="Work out how many dishes a day a Singapore hawker stall must sell to break even, and compare 129 hawker centres. Independent project.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How many dishes must your stall sell each day?">
+<meta property="og:description" content="StallKaki works out the number that covers your costs and your own pay, and compares 129 hawker centres.">
+<meta property="og:image" content="https://stallkaki.lovable.app/stallkaki/brand/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#123328">
+<link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/app-icon.png">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="landing.css">
+<script>document.documentElement.classList.add("js"); addEventListener("error", () => document.documentElement.classList.remove("js"), true) // if a script fails, nothing stays hidden</script>
 </head>
 <body>
-<header>
-  <h1>StallKaki</h1>
-  <p>How many dishes a day would your stall need to sell, and is this the right place for it?</p>
+<svg class="sr" aria-hidden="true"><defs>
+<g id="mark-top"><path d="M17 38h86v46H17z" fill="#fff" style="stroke:var(--ink)" stroke-width="5"/><g style="fill:var(--ink);transform:translate(var(--look,0px,0px))"><ellipse cx="51" cy="66.5" rx="5.5" ry="8"/><ellipse cx="77" cy="66.5" rx="5.5" ry="8"/></g><path d="M9 36h20.4v4a10.2 10.2 0 0 1-20.4 0z" style="fill:var(--chilli);stroke:var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M29.4 36h20.4v4a10.2 10.2 0 0 1-20.4 0z" fill="#fff" style="stroke:var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M49.8 36h20.4v4a10.2 10.2 0 0 1-20.4 0z" style="fill:var(--chilli);stroke:var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M70.2 36h20.4v4a10.2 10.2 0 0 1-20.4 0z" fill="#fff" style="stroke:var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M90.6 36h20.4v4a10.2 10.2 0 0 1-20.4 0z" style="fill:var(--chilli);stroke:var(--ink)" stroke-width="4" stroke-linejoin="round"/><rect x="6.5" y="5.5" width="107" height="32" rx="5" style="fill:var(--sign);stroke:var(--ink)" stroke-width="5"/><rect x="8" y="80" width="104" height="14" rx="4" style="fill:var(--leg,var(--ink))"/></g>
+<g id="mark"><path d="M41 92v14h13M73 92v14h13" fill="none" style="stroke:var(--leg,var(--ink))" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><use href="#mark-top"/></g>
+<path id="word" fill="currentColor" d="M407 12Q331 12 266 1Q200 -9 151 -35Q101 -60 73 -105Q45 -150 45 -216Q45 -219 45 -223Q45 -227 46 -230H249Q248 -227 248 -223Q247 -219 247 -215Q247 -185 265 -167Q283 -150 315 -143Q348 -136 390 -136Q408 -136 427 -138Q446 -139 463 -142Q480 -146 493 -152Q506 -158 514 -167Q521 -177 521 -191Q521 -211 502 -224Q482 -236 449 -244Q416 -252 375 -259Q334 -266 290 -275Q245 -284 204 -299Q163 -314 130 -337Q97 -361 77 -398Q58 -434 58 -486Q58 -543 84 -584Q110 -624 156 -650Q202 -676 263 -688Q323 -700 390 -700Q458 -700 517 -687Q576 -675 621 -650Q665 -624 690 -585Q716 -545 716 -491V-478H515V-484Q515 -504 502 -521Q490 -537 464 -547Q438 -557 398 -557Q356 -557 328 -551Q301 -544 287 -532Q273 -521 273 -506Q273 -486 293 -474Q312 -462 345 -454Q378 -446 420 -440Q461 -433 505 -424Q549 -415 590 -401Q632 -387 665 -364Q698 -341 717 -307Q737 -272 737 -222Q737 -139 694 -87Q651 -35 576 -12Q502 12 407 12ZM1048 12Q989 12 946 -2Q904 -16 882 -50Q859 -83 859 -139V-398H775V-528H867L906 -685H1050V-528H1174V-398H1050V-187Q1050 -153 1063 -135Q1077 -118 1116 -118H1174V-6Q1159 -1 1136 3Q1113 8 1089 10Q1066 12 1048 12ZM1415 12Q1373 12 1336 5Q1300 -2 1271 -19Q1243 -36 1228 -66Q1212 -95 1212 -140Q1212 -200 1240 -236Q1268 -273 1321 -292Q1374 -311 1448 -317Q1521 -324 1613 -324V-347Q1613 -372 1601 -388Q1590 -403 1568 -411Q1547 -419 1516 -419Q1492 -419 1470 -414Q1447 -409 1433 -399Q1419 -388 1419 -371V-365H1230Q1229 -369 1228 -372Q1228 -375 1228 -380Q1228 -427 1262 -463Q1296 -499 1361 -519Q1426 -540 1521 -540Q1605 -540 1669 -523Q1732 -505 1768 -468Q1804 -430 1804 -367V-156Q1804 -139 1812 -128Q1820 -118 1836 -118H1879V-7Q1866 -1 1837 6Q1809 12 1773 12Q1730 12 1701 3Q1671 -6 1654 -22Q1637 -37 1631 -58H1623Q1600 -37 1569 -21Q1539 -5 1501 3Q1463 12 1415 12ZM1482 -108Q1502 -108 1525 -113Q1548 -119 1568 -129Q1588 -140 1600 -156Q1613 -172 1613 -193V-230Q1541 -230 1494 -221Q1447 -213 1425 -197Q1402 -181 1402 -157Q1402 -138 1413 -127Q1425 -116 1443 -112Q1461 -108 1482 -108ZM1922 -725H2112V-128H2123a100 100 0 0 1 100 100V-18a18 18 0 0 1-18 18H1922ZM2310 -725H2501V-128H2512a100 100 0 0 1 100 100V-18a18 18 0 0 1-18 18H2310ZM2713 0V-688H2924V-380L3220 -688H3482L3207 -406L3488 0H3235L3057 -271L2924 -153V0ZM3702 12Q3659 12 3623 5Q3586 -2 3558 -19Q3530 -36 3514 -66Q3498 -95 3498 -140Q3498 -200 3526 -236Q3555 -273 3607 -292Q3660 -311 3734 -317Q3807 -324 3899 -324V-347Q3899 -372 3887 -388Q3876 -403 3854 -411Q3833 -419 3802 -419Q3778 -419 3756 -414Q3734 -409 3720 -399Q3706 -388 3706 -371V-365H3516Q3515 -369 3515 -372Q3515 -375 3515 -380Q3515 -427 3548 -463Q3582 -499 3647 -519Q3712 -540 3807 -540Q3891 -540 3955 -523Q4019 -505 4054 -468Q4090 -430 4090 -367V-156Q4090 -139 4098 -128Q4106 -118 4122 -118H4165V-7Q4152 -1 4123 6Q4095 12 4059 12Q4016 12 3987 3Q3958 -6 3941 -22Q3924 -37 3917 -58H3909Q3886 -37 3855 -21Q3825 -5 3787 3Q3749 12 3702 12ZM3768 -108Q3788 -108 3811 -113Q3834 -119 3854 -129Q3874 -140 3887 -156Q3899 -172 3899 -193V-230Q3827 -230 3780 -221Q3734 -213 3711 -197Q3688 -181 3688 -157Q3688 -138 3700 -127Q3711 -116 3729 -112Q3747 -108 3768 -108ZM4208 0V-725H4398V-321L4592 -528H4819L4617 -317L4825 0H4606L4481 -198L4398 -129V0ZM4870 -594V-725H5060V-594ZM4870 0V-528H5060V0Z"/>
+</defs></svg>
+<a class="skip" href="#top">Skip to the page</a>
+<header class="nav on-dark">
+  <a class="brand" href="#top" aria-label="StallKaki, top of page"><svg class="mark" viewBox="0 0 120 112" aria-hidden="true"><use href="#mark"/></svg><svg class="word" viewBox="10 -740 5110 756" aria-hidden="true"><use href="#word"/></svg></a>
+  <nav aria-label="On this page"><a href="#dish">One S$5 dish</a><a href="#move">Moving</a><a href="#map">129 centres</a><a href="#branch">A branch</a><a href="#limits">Limits</a></nav>
+  <a class="cta small" href="calculator.html">Work out my number</a>
 </header>
-<main>
-  <div class="mapwrap">
-    <div id="map" role="region" aria-label="Map of hawker centres. The same centres are in the list."></div>
-    <div class="legend" id="legend"></div>
+<main id="top">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-text">
+    <h1 id="h1">How many dishes must your stall sell each day?</h1>
+    <p>Type seven numbers. StallKaki shows the number that covers your costs and your own pay.</p>
+    <a class="cta" href="calculator.html">Work out my number</a>
   </div>
-  <div class="panel">
-    <section class="plan" aria-labelledby="ph">
-      <h2 id="ph">What are you planning?</h2>
-      <div class="modes" role="radiogroup" aria-labelledby="ph">
-        <label><input type="radio" name="mode" value="one" checked><span>One stall</span></label>
-        <label><input type="radio" name="mode" value="move"><span>Relocate</span></label>
-        <label><input type="radio" name="mode" value="branch"><span>Open a branch</span></label>
-      </div>
-      <div id="slots"></div>
-      <p id="hint" role="status"></p>
-    </section>
-
-    <section aria-labelledby="lh">
-      <h2 id="lh">Find a centre</h2>
-      <div class="filters">
-        <label>Name or postal code <input id="q" type="search" autocomplete="off"></label>
-        <label>Rank and colour by
-          <select id="rank">
-            <option value="homes">HDB homes nearby</option>
-            <option value="workersKm2">Workers in the area</option>
-            <option value="rivals">Hawker stalls nearby</option>
-          </select>
-        </label>
-      </div>
-      <p id="count" role="status"></p>
-      <ol id="list"></ol>
-    </section>
-
-    <section aria-labelledby="ah" id="areaBox" hidden>
-      <h2 id="ah">Who is nearby</h2>
-      <table id="facts"></table>
-      <p class="note">This is likely demand, not real footfall. Workers are residents of Singapore only, averaged over the whole planning area. Private homes, students and tourists are not counted. Coffee shops and food courts come from OpenStreetMap, which seems to have only about half of those in HDB estates. Look around before you decide. Restaurants and cafés are not counted.</p>
-    </section>
-
-    <section aria-labelledby="nh">
-      <h2 id="nh">Your numbers</h2>
-      <p>Use your own figures. Nothing you type leaves this page.</p>
-      <form id="form" autocomplete="off">
-        <div class="grid">
-          <label>Price per dish (S$) <input name="price" inputmode="decimal"></label>
-          <label>Ingredients per dish (S$) <input name="ingredient" inputmode="decimal"></label>
-        </div>
-        <div id="places"></div>
-        <div class="grid" id="oneoff" hidden>
-          <label>One-off moving or set-up cost (S$) <input name="once" inputmode="decimal"></label>
-          <label>Earn it back in (months) <input name="months" inputmode="numeric" value="12"></label>
-        </div>
-        <button type="button" id="example">Fill in a made-up example</button>
-      </form>
-    </section>
-
-    <section id="result" aria-live="polite" aria-labelledby="rh"></section>
+  <div class="stall" id="stall">
+    <div class="sign"><output id="n" for="price">107</output><span>dishes<br>a day</span></div>
+    <svg class="valance" viewBox="0 0 540 46" aria-hidden="true"><defs><pattern id="v" width="120" height="70" patternUnits="userSpaceOnUse"><g stroke="var(--ink)" stroke-width="8"><path d="M0-6h60v18a30 30 0 0 1-60 0z" fill="var(--chilli)"/><path d="M60-6h60v18a30 30 0 0 1-60 0z" fill="#fff"/></g></pattern></defs><path d="M0 0h540v46H0z" fill="url(#v)"/></svg>
+    <div class="window" aria-hidden="true"><div class="stack" id="stack"></div><div class="eyes"><i></i><i></i></div></div>
+    <div class="counter">
+      <label for="price"><span>Selling price</span><b id="priceText">S$5.00</b></label>
+      <input id="price" type="range" min="4" max="8" step="0.5" value="5">
+      <p>Example stall: S$2.50 of ingredients in each dish, S$6,950 a month for costs and own pay, open 26 days. One plate is 10 dishes.</p>
+    </div>
+    <svg class="legs" viewBox="0 0 300 58" aria-hidden="true"><path d="M92-10v54h40M188-10v54h40" fill="none" stroke="var(--ink)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
+  <div class="floor" aria-hidden="true"></div>
+</section>
+
+<section class="dish" id="dish" aria-labelledby="h2">
+  <div class="plate" data-in><svg id="pie" viewBox="-130 -130 260 260" aria-hidden="true"></svg></div>
+  <div class="dish-text">
+    <h2 id="h2">Where the S$5 goes</h2>
+    <p>At 107 dishes a day, every part of the price is already spoken for. Tap a line to find its slice.</p>
+    <ul id="slices"></ul>
+    <p class="left-over"><span>Left over</span><b>S$0.00</b></p>
+    <p>That is what break even means. After dish 107, each one leaves you S$2.50.</p>
+  </div>
+</section>
+
+<section class="move" id="move" aria-labelledby="h3">
+  <div class="stage">
+    <div class="stage-head">
+      <div><h2 id="h3">Thinking of moving?</h2><p>A new centre changes your rent, so it changes your number. See both before you pack.</p></div>
+      <p class="plus"><b>+<span id="plus">10</span></b><span>dishes a day, just to stand still</span></p>
+    </div>
+    <div class="road">
+      <div class="scene">
+        <div class="blocks" aria-hidden="true"></div><div class="blocks lit" aria-hidden="true"></div>
+        <div class="centre a"><b>107</b><span>a day now<br>Rent S$1,250</span></div>
+        <div class="centre b"><b>117</b><span>a day there<br>Rent S$1,900</span></div>
+        <div class="walker on-dark" aria-hidden="true"><svg class="mark" id="walker" viewBox="0 0 120 112">
+          <g class="legs"><path class="l1" d="M41 92v14h13"/><path class="l2" d="M73 92v14h13"/></g>
+          <g class="body"><use href="#mark-top"/><text x="60" y="30.5">117</text></g></svg></div>
+      </div>
+    </div>
+    <p class="fine">Example rents, not real ones.</p>
+  </div>
+</section>
+
+<section class="map" id="map" aria-labelledby="h4">
+  <svg id="dots" role="img" aria-label="Map of Singapore with 129 hawker centres. Bigger dots have more nearby."></svg>
+  <div class="map-side">
+    <h2 id="h4">129 hawker centres. Who is nearby?</h2>
+    <div class="switch" role="group" aria-label="Show on the map">
+      <button type="button" data-k="homes" aria-pressed="true">HDB homes</button><button type="button" data-k="workersKm2" aria-pressed="false">Workers</button><button type="button" data-k="rivals" aria-pressed="false">Other stalls</button>
+    </div>
+    <p class="fine"><strong>This shows likely demand, not real footfall.</strong> <span id="mapNote"></span> Data: data.gov.sg and OpenStreetMap contributors, 1 January 2027.</p>
+  </div>
+  <div class="top3"><h3 id="topTitle">Most homes within 500 m</h3><ol id="top3"></ol></div>
+</section>
+
+<section class="branch" id="branch" aria-labelledby="h5">
+  <h2 id="h5">Two stalls. One&nbsp;you.</h2>
+  <div class="pair" data-in>
+    <div class="line"><svg class="mark" viewBox="0 0 120 112" aria-hidden="true"><use href="#mark"/><text x="60" y="30.5">107</text></svg><div><p>Your stall now, <b>107&nbsp;dishes a&nbsp;day</b></p><div class="plates p1" aria-hidden="true"></div></div></div>
+    <div class="line"><svg class="mark" viewBox="0 0 120 112" aria-hidden="true"><use href="#mark"/><text x="60" y="30.5">71</text></svg><div><p>The new branch, <b>71&nbsp;dishes a&nbsp;day</b></p><div class="plates p2" aria-hidden="true"></div></div></div>
+  </div>
+  <div class="both"><p class="total"><b>178</b><span>dishes a day between them</span></p><p>NEA lets one person hold up to two cooked food stalls, and you must run both yourself. In this example your own pay is counted once.</p></div>
+</section>
+
+<section class="limits" id="limits" aria-labelledby="h6">
+  <div class="limits-text"><h2 id="h6">What it can't tell&nbsp;you</h2><p>A break-even number is a target. It is not a promise that people will come.</p><svg class="mark asks" viewBox="0 0 120 112" aria-hidden="true"><use href="#mark"/><text x="60" y="30.5">?</text></svg></div>
+  <div class="printer" data-in><div class="slot-line"></div>
+    <div class="receipt">
+      <p class="r-head">StallKaki<small>Please check before you pay rent</small></p>
+      <dl>
+        <div><dt>Real footfall</dt><dd>not shown</dd></div>
+        <div><dt>Private homes, students, tourists</dt><dd>not counted</dd></div>
+        <div><dt>Coffee shops</dt><dd>many missing</dd></div>
+        <div><dt>Financial advice</dt><dd>no</dd></div>
+        <div><dt>An NEA tool</dt><dd>no</dd></div>
+      </dl>
+      <p>Go and look at lunch and at dinner. Count the queue yourself.</p>
+      <p>Nothing you type leaves the page.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seat" aria-labelledby="h7">
+  <div class="seat-text"><h2 id="h7">Pull up a stool</h2><p>Seven numbers, one answer.</p><a class="cta" href="calculator.html">Work out my number</a></div>
+  <div class="table" data-in aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><s></s><s></s><s></s></div>
+</section>
 </main>
-<footer>
-  <p><strong>Independent personal project. Not an NEA tool, and not financial advice.</strong> It shows what a stall would need to sell. It cannot tell you whether it will.</p>
+<footer class="on-dark">
+  <p class="brand"><svg class="mark" viewBox="0 0 120 112" aria-hidden="true"><use href="#mark"/></svg><svg class="word" viewBox="10 -740 5110 756" aria-hidden="true"><use href="#word"/></svg><span class="sr">StallKaki</span></p>
+  <div><p><strong>Independent personal project. Not an NEA tool, and not financial advice.</strong></p>
   <p>Contains information from “Hawker Centres”, “List of Government Markets Hawker Centres”, “HDB Existing Building”, “HDB Property Information”, “Employed Residents Aged 15 Years and Over by Planning Area of Workplace and Usual Mode of Transport to Work (General Household Survey 2025)” and “Master Plan 2019 Planning Area Boundary (No Sea)”, accessed on 1 January 2027 from <a href="https://data.gov.sg">data.gov.sg</a>, which is made available under the terms of the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence version 1.0</a>.</p>
-  <p>Coffee shops and food courts: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database Licence, as of 1 January 2027.</p>
+  <p>Coffee shops and food courts: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database Licence, as of 1 January 2027.</p></div>
 </footer>
-<script src="vendor/leaflet/leaflet.js"></script>
-<script src="centres.js"></script>
 <script src="calc.js"></script>
-<script src="app.js"></script>
+<script src="centres.js"></script>
+<script src="outline.js"></script>
+<script src="landing.js"></script>
 </body>
 </html>
